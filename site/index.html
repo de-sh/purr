@@ -68,6 +68,14 @@
   .url { display: none; font: 700 22px var(--round); color: var(--muted); margin: 0; }
   .og .url { display: block; }
   .og .src, .og .hint, .og .cta, .og .needs { display: none; }
+  /* ?story: the same, as a 9:16 Instagram story, clear of the app's top and bottom bars. */
+  .story nav, .story footer { display: none; }
+  .story .wrap { min-height: 100vh; display: grid; align-content: center; padding: 0 32px 44px; }
+  .story .hero { padding: 0; gap: 40px; }
+  .story .screen { height: 410px; }
+  .story h1 { font-size: 60px; }
+  .story .sub { display: none; }
+  .story .url { font-size: 24px; margin-top: 14px; }
 
   /* the Mac screen */
   .screen { position: relative; height: 480px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
@@ -357,8 +365,9 @@ $("quit").onclick = () => {
 };
 
 // A live clock, like the real menu bar (a fixed one in the link preview).
-const og = location.search === "?og";
+const mode = location.search.slice(1), og = mode === "og" || mode === "story";
 document.documentElement.classList.toggle("og", og);
+document.documentElement.classList.toggle("story", mode === "story");
 const tick = () => $("clock").textContent = og ? "Thu 9:41" : new Date().toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
 tick(); setInterval(tick, 15000);
 </script>
