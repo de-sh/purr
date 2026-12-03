@@ -10,7 +10,8 @@ on the trackpad to feel it. The trackpad also hums the purr out loud a little.
 
 ## Install
 
-Download `Purr.dmg` from the [tags page](https://tangled.org/shenoi.dev/purr/tags), open it, and
+[Download `Purr.dmg`](https://purr.shenoi.dev/download) (the newest build from the
+[tags page](https://tangled.org/shenoi.dev/purr/tags)), open it, and
 drag Purr into Applications.
 
 If the build is not notarized, macOS blocks Purr the first time you open it. Open

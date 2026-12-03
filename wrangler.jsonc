@@ -1,9 +1,11 @@
-// Cloudflare Worker that serves the static site in site/ at purr.shenoi.dev.
+// Cloudflare Worker that serves the static site in site/ at purr.shenoi.dev,
+// and redirects /download to the newest DMG (worker.js).
 // Deploy: npx wrangler deploy
 {
   "name": "purr",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site" },
+  "main": "worker.js",
+  "assets": { "directory": "./site", "binding": "ASSETS" },
   "routes": [{ "pattern": "purr.shenoi.dev", "custom_domain": true }],
   "workers_dev": false
 }
