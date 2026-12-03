@@ -2,7 +2,7 @@
 # Renders assets/logo.svg, the one Purr mark, into every place it shows:
 #   assets/AppIcon.icns         app icon (black cat on a white tile)
 #   assets/MenuBar*.pdf         menu bar template images (idle, purring)
-#   site/index.html (inline mark), site/logo.svg, favicon.svg, apple-touch-icon.png, og.png
+#   site/index.html (inline mark), site/logo.svg, favicon.svg, apple-touch-icon.png (site/og.png comes from scripts/og.sh)
 # Needs Inkscape. Run after a change to the logo, and commit the results.
 set -eu
 cd "$(dirname "$0")/.."
@@ -37,6 +37,4 @@ awk -v f="$TMP/body.svg" '/mark:end/ { skip = 0 } !skip { print } /mark:start/ {
 cp assets/logo.svg site/logo.svg
 inkscape "$TMP/icon.svg" -o site/apple-touch-icon.png -w 180 -h 180 2>/dev/null
 printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s"><style>svg { color: #000 } @media (prefers-color-scheme: dark) { svg { color: #fff } }</style>%s</svg>' "$VIEWBOX" "$IDLE" > site/favicon.svg
-wrap '<rect width="1024" height="1024" fill="#fff"/>' "$BODY" "152 260 720 416" > "$TMP/og.svg"
-inkscape "$TMP/og.svg" -o site/og.png -w 600 -h 600 2>/dev/null
 echo "rendered app icon, menu bar images and site images"

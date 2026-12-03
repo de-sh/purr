@@ -107,7 +107,8 @@ icons and the website images from that file.
 
 [`site/`](site) is the static website, with no build step. It runs as a Cloudflare Worker that
 serves static files, configured in [`wrangler.jsonc`](wrangler.jsonc). To deploy, run
-`npx wrangler deploy`. The cats in `site/index.html` mirror
+`npx wrangler deploy`. The link preview, `site/og.png`, is a picture of the page's top half:
+after a change there, run `scripts/og.sh` (needs Google Chrome) to render it again. The cats in `site/index.html` mirror
 `Sources/Purr/Purr.swift`, so keep the two in step.
 
 ## Credits

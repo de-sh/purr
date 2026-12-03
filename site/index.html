@@ -10,7 +10,11 @@
 <meta property="og:description" content="A menu bar cat. Click to feel and hear your trackpad purr.">
 <meta property="og:image" content="https://purr.shenoi.dev/og.png">
 <meta property="og:url" content="https://purr.shenoi.dev/">
-<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
+<meta property="og:image:alt" content="The Purr menu open in the Mac menu bar, listing five cats with their purr waveforms.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -59,6 +63,11 @@
   .cta:hover { transform: translateY(-2px) rotate(-1.5deg); }
   .cta svg { width: 18px; }
   .needs { font-size: 14px; color: var(--muted); margin: 16px 0 0; }
+
+  /* ?og: the link preview image, rendered by scripts/og.sh. */
+  .url { display: none; font: 700 22px var(--round); color: var(--muted); margin: 0; }
+  .og .url { display: block; }
+  .og .src, .og .hint, .og .cta, .og .needs { display: none; }
 
   /* the Mac screen */
   .screen { position: relative; height: 480px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
@@ -171,6 +180,7 @@
     <div>
       <h1>A cat for your <em>trackpad.</em></h1>
       <p class="sub">A menu bar cat. Click to feel and hear your trackpad purr.</p>
+      <p class="url">purr.shenoi.dev</p>
       <a class="cta" href="https://tangled.org/shenoi.dev/purr/tags/v1">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>
         Download Purr
@@ -346,8 +356,10 @@ $("quit").onclick = () => {
   setTimeout(() => $("toast").classList.remove("show"), 2200);
 };
 
-// A live clock, like the real menu bar.
-const tick = () => $("clock").textContent = new Date().toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
+// A live clock, like the real menu bar (a fixed one in the link preview).
+const og = location.search === "?og";
+document.documentElement.classList.toggle("og", og);
+const tick = () => $("clock").textContent = og ? "Thu 9:41" : new Date().toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
 tick(); setInterval(tick, 15000);
 </script>
 </body>
