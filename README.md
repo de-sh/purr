@@ -20,6 +20,9 @@ If the build is not notarized, macOS blocks Purr the first time you open it. Ope
 xattr -dr com.apple.quarantine /Applications/Purr.app
 ```
 
+Purr is not notarized yet because that needs a paid Apple Developer account. To help pay for it,
+[chip in $10 on GitHub Sponsors](https://github.com/sponsors/de-sh?frequency=one-time).
+
 To start Purr at login: **System Settings → General → Login Items → +**.
 
 ## Use
