@@ -105,9 +105,9 @@ icons and the website images from that file.
 
 ## Website
 
-[`site/`](site) is the static website, with no build step. To deploy it on Cloudflare Pages,
-set the build output directory to `site` and leave the build command empty. You can also run
-`npx wrangler pages deploy site`. The cats in `site/index.html` mirror
+[`site/`](site) is the static website, with no build step. It runs as a Cloudflare Worker that
+serves static files, configured in [`wrangler.jsonc`](wrangler.jsonc). To deploy, run
+`npx wrangler deploy`. The cats in `site/index.html` mirror
 `Sources/Purr/Purr.swift`, so keep the two in step.
 
 ## Credits
