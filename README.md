@@ -46,7 +46,8 @@ To start Purr at login: **System Settings → General → Login Items → +**.
 ## Requirements
 
 - macOS 13 Ventura or later
-- A Force Touch trackpad: any MacBook from 2015 on, or a Magic Trackpad 2 or later.
+- A Force Touch trackpad: a MacBook Pro from 2015 on, a MacBook Air from late 2018 on, or a Magic
+  Trackpad 2 or later.
   Tested on an Apple Silicon MacBook.
 
 ## How it works

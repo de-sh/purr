@@ -50,7 +50,8 @@
   a.src:hover { color: var(--ink); }
   .tg { width: 24px; height: 24px; fill: currentColor; }
   footer .tg { width: 20px; height: 20px; }
-  footer span:last-child { display: flex; align-items: center; gap: 10px; }
+  footer span:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  footer a { white-space: nowrap; }
 
   /* hero */
   .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; padding: 48px 0 72px; }
@@ -62,21 +63,44 @@
          border-radius: 999px; font: 700 17px var(--round); text-decoration: none; transition: transform .15s; }
   .cta:hover { transform: translateY(-2px) rotate(-1.5deg); }
   .cta svg { width: 18px; }
-  .needs { font-size: 14px; color: var(--muted); margin: 16px 0 0; }
+  .cta.phone { display: none; font: 700 17px var(--round); border: 0; cursor: pointer; }
+  /* A phone can't run Purr: offer to send the link to a Mac. */
+  @media (hover: none) and (pointer: coarse) { .cta.mac { display: none; } .cta.phone { display: inline-flex; } }
+  .needs { font-size: 14px; color: var(--muted); margin: 16px 0 0; max-width: 420px; }
+  .needs summary { cursor: pointer; list-style: none; }
+  .needs summary::-webkit-details-marker { display: none; }
+  .needs summary span { text-decoration: underline; text-underline-offset: 3px; margin-left: 4px; }
+  .needs p { margin: 6px 0 0; }
 
   /* fundraiser: GitHub Sponsors pink and heart (Octicons heart-fill) */
   :root { --pink: #bf3989; }
   @media (prefers-color-scheme: dark) { :root { --pink: #db61a2; } }
-  .fund { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 18px; max-width: 420px; }
-  .fund h2 { display: flex; align-items: center; gap: 8px; font: 700 17px var(--round); margin: 0 0 4px; }
-  .fund p { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .fund { margin-top: 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; }
+  .fund h2 { display: flex; align-items: center; gap: 8px; font: 700 16px var(--round); margin: 0 0 4px; }
+  .fund p { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
   .heart { width: 16px; height: 16px; fill: var(--pink); flex: none; }
   .fund-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
   .fund-row b { color: var(--ink); }
   .sponsor { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
              font: 600 14px var(--round); color: var(--ink); text-decoration: none; transition: border-color .15s; }
   .sponsor:hover { border-color: var(--pink); }
-  .og .fund { display: none; }
+  footer a.sp { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+  footer a.sp:hover { color: var(--ink); }
+
+  /* After a click on Download: how to open a build that Apple hasn't signed. */
+  #steps { width: min(460px, calc(100% - 32px)); padding: 26px 26px 22px; border: 1px solid var(--line); border-radius: 22px;
+           background: var(--paper); color: var(--ink); box-shadow: 0 24px 60px -12px rgb(0 0 0 / .4); }
+  #steps:modal { overscroll-behavior: contain; }
+  #steps::backdrop { background: rgb(0 0 0 / .35); backdrop-filter: blur(4px); overflow: hidden; overscroll-behavior: contain; }
+  #steps h1 { font: 800 24px var(--round); letter-spacing: -.02em; margin: 0 0 6px; }
+  #steps > p { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+  #steps ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; }
+  #steps li .mark { width: 1.6em; margin-left: 2px; }
+  #steps .term { font-size: 13px; margin: 14px 0 0; }
+  #steps code { font: 12px ui-monospace, Menlo, monospace; background: var(--line); padding: 2px 6px; border-radius: 6px; user-select: all; overflow-wrap: anywhere; }
+  #steps form { display: flex; justify-content: flex-end; margin-top: 18px; }
+  #steps form button { all: unset; cursor: pointer; padding: 10px 22px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 15px var(--round); }
+  #steps form button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
   /* ?og: the link preview image, rendered by scripts/og.sh. */
   .url { display: none; font: 700 22px var(--round); color: var(--muted); margin: 0; }
@@ -205,19 +229,18 @@
       <h1>A cat for your <em>trackpad.</em></h1>
       <p class="sub">A menu bar cat. Click to feel and hear your trackpad purr.</p>
       <p class="url">purr.shenoi.dev</p>
-      <a class="cta" href="/download">
+      <a class="cta mac" id="download" href="/download">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>
-        Download Purr
+        Download for Mac
       </a>
-      <p class="needs">macOS 13+, Force Touch trackpad (MacBook 2015+ or Magic Trackpad 2).</p>
-      <section class="fund" aria-labelledby="fund-title">
-        <h2 id="fund-title"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Help Purr get signed by Apple</h2>
-        <p>A $99 Apple Developer account makes the security warning go away for everyone.</p>
-        <div class="fund-row">
-          <span>Goal: <b>$99</b></span>
-          <a class="sponsor" href="https://github.com/sponsors/de-sh?frequency=one-time"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Sponsor $10</a>
-        </div>
-      </section>
+      <button class="cta phone" id="share" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H4zM2 20h20"/></svg>
+        Send to my Mac
+      </button>
+      <details class="needs">
+        <summary>macOS 13+ · Force Touch trackpad <span>Which Macs?</span></summary>
+        <p>A MacBook Pro from 2015 on, a MacBook Air from late 2018 on, or a Magic Trackpad 2 or later, with macOS 13 Ventura or later.</p>
+      </details>
     </div>
 
     <div class="stage">
@@ -257,9 +280,30 @@
 
   <footer>
     <span><svg class="mark" viewBox="-40 -4 180 104" aria-hidden="true"><use href="#cat"/></svg>Free, open source. No litter box needed.</span>
-    <span><a class="src" href="https://tangled.org/shenoi.dev/purr" aria-label="Source on Tangled" title="Source on Tangled"><svg class="tg" viewBox="0 0 32 32" aria-hidden="true"><use href="#tangled"/></svg></a> · <a href="https://tangled.org/shenoi.dev/purr/blob/main/LICENSE">MIT License</a> · <a href="https://shenoi.dev">© 2026 shenoi.dev</a></span>
+    <span><a class="src" href="https://tangled.org/shenoi.dev/purr" aria-label="Source on Tangled" title="Source on Tangled"><svg class="tg" viewBox="0 0 32 32" aria-hidden="true"><use href="#tangled"/></svg></a> · <a href="https://tangled.org/shenoi.dev/purr/blob/main/LICENSE">MIT License</a> · <a class="sp" href="https://github.com/sponsors/de-sh?frequency=one-time"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Sponsor</a> · <a href="https://shenoi.dev">© 2026 shenoi.dev</a></span>
   </footer>
 </div>
+
+<dialog id="steps" closedby="any" aria-labelledby="steps-title">
+  <h1 id="steps-title">Purr is downloading</h1>
+  <p>Apple hasn't signed Purr yet, so macOS stops it the first time. To open it:</p>
+  <ol>
+    <li>Open <b>Purr.dmg</b> and drag Purr into <b>Applications</b>.</li>
+    <li>Open Purr. macOS says it can't check it: close that message.</li>
+    <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> and confirm.</li>
+    <li>Look for the cat in your menu bar: <svg class="mark" viewBox="-40 -4 180 104" aria-hidden="true"><use href="#cat"/></svg></li>
+  </ol>
+  <p class="term">Or, in Terminal: <code>xattr -dr com.apple.quarantine /Applications/Purr.app</code></p>
+  <section class="fund" aria-labelledby="fund-title">
+    <h2 id="fund-title"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Tired of these steps?</h2>
+    <p>A $99 Apple Developer account makes the warning go away for everyone.</p>
+    <div class="fund-row">
+      <span>Goal: <b>$99</b></span>
+      <a class="sponsor" href="https://github.com/sponsors/de-sh?frequency=one-time"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Sponsor $10</a>
+    </div>
+  </section>
+  <form method="dialog"><button autofocus>Got it</button></form>
+</dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <!-- Tangled logo, from tangled.org/favicon-light.svg -->
@@ -386,6 +430,24 @@ $("quit").onclick = () => {
   $("toast").textContent = "Nice try. The cat stays.";
   $("toast").classList.add("show");
   setTimeout(() => $("toast").classList.remove("show"), 2200);
+};
+
+// --- download ---
+// The link downloads the DMG and the page stays: show how to open it.
+$("download").onclick = () => $("steps").showModal();
+// Safari has no closedby yet: close on a press and release outside the dialog.
+if (!("closedBy" in HTMLDialogElement.prototype)) {
+  const d = $("steps"), out = (e) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  let down = false;
+  d.addEventListener("pointerdown", (e) => down = out(e));
+  d.addEventListener("pointerup", (e) => { if (down && out(e)) d.close(); });
+}
+// On a phone: share the link (or copy it) to open on a Mac.
+$("share").onclick = async () => {
+  const url = "https://purr.shenoi.dev";
+  if (navigator.share) return navigator.share({ title: "Purr: a cat for your trackpad", url }).catch(() => {});
+  await navigator.clipboard.writeText(url);
+  $("share").lastChild.textContent = " Link copied";
 };
 
 // A live clock, like the real menu bar (a fixed one in the link preview).
