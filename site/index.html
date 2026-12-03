@@ -64,6 +64,20 @@
   .cta svg { width: 18px; }
   .needs { font-size: 14px; color: var(--muted); margin: 16px 0 0; }
 
+  /* fundraiser: GitHub Sponsors pink and heart (Octicons heart-fill) */
+  :root { --pink: #bf3989; }
+  @media (prefers-color-scheme: dark) { :root { --pink: #db61a2; } }
+  .fund { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 18px; max-width: 420px; }
+  .fund h2 { display: flex; align-items: center; gap: 8px; font: 700 17px var(--round); margin: 0 0 4px; }
+  .fund p { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .heart { width: 16px; height: 16px; fill: var(--pink); flex: none; }
+  .fund-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
+  .fund-row b { color: var(--ink); }
+  .sponsor { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+             font: 600 14px var(--round); color: var(--ink); text-decoration: none; transition: border-color .15s; }
+  .sponsor:hover { border-color: var(--pink); }
+  .og .fund { display: none; }
+
   /* ?og: the link preview image, rendered by scripts/og.sh. */
   .url { display: none; font: 700 22px var(--round); color: var(--muted); margin: 0; }
   .og .url { display: block; }
@@ -149,6 +163,8 @@
 <body>
 <!-- The Purr mark, from assets/logo.svg. scripts/icon.sh rewrites the lines between the markers. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- GitHub Sponsors heart: Octicons heart-fill-16, MIT License, GitHub Inc. -->
+<symbol id="heart" viewBox="0 0 16 16"><path d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"/></symbol>
 <!-- mark:start -->
   <!-- The Purr mark: one solid cat head. Eyes, nose and mouth are cut out (mask), so it
        works as a macOS template image and on any background. -->
@@ -194,7 +210,14 @@
         Download Purr
       </a>
       <p class="needs">macOS 13+, Force Touch trackpad (MacBook 2015+ or Magic Trackpad 2).</p>
-      <p class="needs">Tired of the security warning? <a href="https://github.com/sponsors/de-sh?frequency=one-time">Chip in $10</a> toward getting Purr signed by Apple.</p>
+      <section class="fund" aria-labelledby="fund-title">
+        <h2 id="fund-title"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Help Purr get signed by Apple</h2>
+        <p>A $99 Apple Developer account makes the security warning go away for everyone.</p>
+        <div class="fund-row">
+          <span>Goal: <b>$99</b></span>
+          <a class="sponsor" href="https://github.com/sponsors/de-sh?frequency=one-time"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Sponsor $10</a>
+        </div>
+      </section>
     </div>
 
     <div class="stage">
