@@ -98,6 +98,7 @@
   #steps li .mark { width: 1.6em; margin-left: 2px; }
   #steps .term { font-size: 13px; margin: 14px 0 0; }
   #steps code { font: 12px ui-monospace, Menlo, monospace; background: var(--line); padding: 2px 6px; border-radius: 6px; user-select: all; overflow-wrap: anywhere; }
+  #steps .risk { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
   #steps form { display: flex; justify-content: flex-end; margin-top: 18px; }
   #steps form button { all: unset; cursor: pointer; padding: 10px 22px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 15px var(--round); }
   #steps form button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -280,7 +281,7 @@
 
   <footer>
     <span><svg class="mark" viewBox="-40 -4 180 104" aria-hidden="true"><use href="#cat"/></svg>Free, open source. No litter box needed.</span>
-    <span><a class="src" href="https://tangled.org/shenoi.dev/purr" aria-label="Source on Tangled" title="Source on Tangled"><svg class="tg" viewBox="0 0 32 32" aria-hidden="true"><use href="#tangled"/></svg></a> · <a href="https://tangled.org/shenoi.dev/purr/blob/main/LICENSE">MIT License</a> · <a class="sp" href="https://github.com/sponsors/de-sh?frequency=one-time"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Sponsor</a> · <a href="https://shenoi.dev">© 2026 shenoi.dev</a></span>
+    <span><a class="src" href="https://tangled.org/shenoi.dev/purr" aria-label="Source on Tangled" title="Source on Tangled"><svg class="tg" viewBox="0 0 32 32" aria-hidden="true"><use href="#tangled"/></svg></a> · <a href="https://tangled.org/shenoi.dev/purr/blob/main/LICENSE">MIT License</a> · <a href="https://tangled.org/shenoi.dev/purr#use-at-your-own-risk">Use at your own risk</a> · <a class="sp" href="https://github.com/sponsors/de-sh?frequency=one-time"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Sponsor</a> · <a href="https://shenoi.dev">© 2026 shenoi.dev</a></span>
   </footer>
 </div>
 
@@ -294,6 +295,7 @@
     <li>Look for the cat in your menu bar: <svg class="mark" viewBox="-40 -4 180 104" aria-hidden="true"><use href="#cat"/></svg></li>
   </ol>
   <p class="term">Or, in Terminal: <code>xattr -dr com.apple.quarantine /Applications/Purr.app</code></p>
+  <p class="risk" id="risk">Purr runs your trackpad's haptic motor nonstop through a private Apple framework. That motor was made for clicks, not hours of purring, so long-term wear is unknown. Purr comes as is, with no warranty: use it at your own risk.</p>
   <section class="fund" aria-labelledby="fund-title">
     <h2 id="fund-title"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Tired of these steps?</h2>
     <p>A $99 Apple Developer account makes the warning go away for everyone.</p>

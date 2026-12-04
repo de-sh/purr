@@ -44,6 +44,13 @@ To start Purr at login: **System Settings → General → Login Items → +**.
 | **Sir Loafs-a-Lot** | Half asleep: soft, drifting and irregular, with long pauses |
 | **Chairman Meow** | Full motorboat: a buzzy square-wave rumble that hardly stops for breath |
 
+## Use at your own risk
+
+Purr runs the trackpad's haptic motor for as long as it purrs, about 25 pulses a second, through
+a private Apple framework. Apple made that motor for short clicks, not for hours of purring, and
+nobody knows how much a long purr wears it. Purr comes as is, with no warranty (see the
+[MIT License](LICENSE)). Use it at your own risk, and stop it when you are done.
+
 ## Requirements
 
 - macOS 13 Ventura or later
