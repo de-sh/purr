@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Purr: a cat for your trackpad</title>
-<meta name="description" content="A menu bar cat for your Mac. Click it to feel and hear your trackpad purr. Free and open source.">
+<title>Purr: a cat in your lap</title>
+<meta name="description" content="A menu bar cat for your Mac. Put your MacBook on your lap, click the cat and feel it purr. Free and open source.">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Purr: a cat for your trackpad">
-<meta property="og:description" content="A menu bar cat. Click to feel and hear your trackpad purr.">
+<meta property="og:title" content="Purr: a cat in your lap">
+<meta property="og:description" content="A menu bar cat. Put your MacBook on your lap and feel it purr.">
 <meta property="og:image" content="https://purr.shenoi.dev/og.png">
 <meta property="og:url" content="https://purr.shenoi.dev/">
 <meta property="og:type" content="website">
@@ -56,9 +56,9 @@
   /* hero */
   .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; padding: 48px 0 72px; }
   .hero > * { min-width: 0; }
-  h1 { font: 800 clamp(44px, 6.4vw, 72px)/1.02 var(--round); letter-spacing: -.035em; margin: 0 0 20px; }
+  h1 { font: 800 clamp(44px, 6.4vw, 72px)/1.02 var(--round); letter-spacing: -.035em; margin: 0 0 20px; text-wrap: balance; }
   h1 em { font-style: normal; text-decoration: underline wavy; text-decoration-thickness: .06em; text-underline-offset: .14em; }
-  .sub { font-size: 20px; color: var(--muted); margin: 0 0 32px; max-width: 26ch; }
+  .sub { font-size: 20px; color: var(--muted); margin: 0 0 32px; max-width: 26ch; text-wrap: balance; }
   .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--paper); padding: 15px 26px;
          border-radius: 999px; font: 700 17px var(--round); text-decoration: none; transition: transform .15s; }
   .cta:hover { transform: translateY(-2px) rotate(-1.5deg); }
@@ -226,8 +226,8 @@
 
   <main class="hero">
     <div>
-      <h1>A cat for your <em>trackpad.</em></h1>
-      <p class="sub">A menu bar cat. Click to feel and hear your trackpad purr.</p>
+      <h1>A cat in your <em>lap.</em></h1>
+      <p class="sub">Put your MacBook on your lap, click the cat in the menu bar, and feel it purr.</p>
       <p class="url">purr.shenoi.dev</p>
       <a class="cta mac" id="download" href="/download">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>
@@ -445,7 +445,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 // On a phone: share the link (or copy it) to open on a Mac.
 $("share").onclick = async () => {
   const url = "https://purr.shenoi.dev";
-  if (navigator.share) return navigator.share({ title: "Purr: a cat for your trackpad", url }).catch(() => {});
+  if (navigator.share) return navigator.share({ title: "Purr: a cat in your lap", url }).catch(() => {});
   await navigator.clipboard.writeText(url);
   $("share").lastChild.textContent = " Link copied";
 };

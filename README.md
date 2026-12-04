@@ -6,7 +6,8 @@ A tiny macOS menu bar app that makes your Force Touch trackpad purr like a cat.
 **[purr.shenoi.dev](https://purr.shenoi.dev)**
 
 Click the cat in the menu bar to start purring. Click again to stop. Rest a finger or palm
-on the trackpad to feel it. The trackpad also hums the purr out loud a little.
+on the trackpad to feel it: it feels best with the MacBook on your lap. The trackpad also hums
+the purr out loud a little.
 
 ## Install
 
