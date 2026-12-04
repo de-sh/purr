@@ -1,463 +1,1398 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Purr: a cat in your lap</title>
-<meta name="description" content="A menu bar cat for your Mac. Put your MacBook on your lap, click the cat and feel it purr. Free and open source.">
-<meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Purr: a cat in your lap">
-<meta property="og:description" content="A menu bar cat. Put your MacBook on your lap and feel it purr.">
-<meta property="og:image" content="https://purr.shenoi.dev/og.png">
-<meta property="og:url" content="https://purr.shenoi.dev/">
-<meta property="og:type" content="website">
-<meta property="og:image:width" content="2400">
-<meta property="og:image:height" content="1254">
-<meta property="og:image:alt" content="The Purr menu open in the Mac menu bar, listing five cats with their purr waveforms.">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-  :root {
-    --ink: #111; --paper: #fafaf8; --muted: #6b6b68; --line: #e4e4e0;
-    --glass: rgb(255 255 255 / .55); --rim: rgb(255 255 255 / .75); --hi: #111; --on-hi: #fff;
-    --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink: #f2f2ee; --paper: #121212; --muted: #9a9a96; --line: #2a2a28;
-            --glass: rgb(34 34 34 / .55); --rim: rgb(255 255 255 / .22); --hi: #f2f2ee; --on-hi: #111; }
-  }
-  /* Liquid Glass: see-through, heavy blur, bright rim and specular top edge. */
-  .glass { background: var(--glass); backdrop-filter: blur(22px) saturate(1.8); -webkit-backdrop-filter: blur(22px) saturate(1.8);
-           border: 1px solid var(--rim);
-           box-shadow: inset 0 1px 1px rgb(255 255 255 / .8), inset 0 -1px 2px rgb(255 255 255 / .25), 0 16px 40px -10px rgb(0 0 0 / .35); }
-  @media (prefers-color-scheme: dark) {
-    .glass { box-shadow: inset 0 1px 1px rgb(255 255 255 / .25), inset 0 -1px 2px rgb(255 255 255 / .08), 0 16px 40px -10px rgb(0 0 0 / .6); }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  .mark { width: 1em; height: auto; vertical-align: middle; overflow: visible; }
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Purr: a cat in your lap</title>
+        <meta
+            name="description"
+            content="A menu bar cat for your Mac. Put your MacBook on your lap, click the cat and feel it purr. Free and open source."
+        />
+        <meta name="color-scheme" content="light dark" />
+        <meta property="og:title" content="Purr: a cat in your lap" />
+        <meta
+            property="og:description"
+            content="A menu bar cat. Put your MacBook on your lap and feel it purr."
+        />
+        <meta property="og:image" content="https://purr.shenoi.dev/og.png" />
+        <meta property="og:url" content="https://purr.shenoi.dev/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image:width" content="2400" />
+        <meta property="og:image:height" content="1254" />
+        <meta
+            property="og:image:alt"
+            content="The Purr menu open in the Mac menu bar, listing five cats with their purr waveforms."
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+        <style>
+            :root {
+                --ink: #111;
+                --paper: #fafaf8;
+                --muted: #6b6b68;
+                --line: #e4e4e0;
+                --glass: rgb(255 255 255 / 0.55);
+                --rim: rgb(255 255 255 / 0.75);
+                --hi: #111;
+                --on-hi: #fff;
+                --round:
+                    ui-rounded, "SF Pro Rounded", system-ui, -apple-system,
+                    "Segoe UI", sans-serif;
+                --sans:
+                    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --ink: #f2f2ee;
+                    --paper: #121212;
+                    --muted: #9a9a96;
+                    --line: #2a2a28;
+                    --glass: rgb(34 34 34 / 0.55);
+                    --rim: rgb(255 255 255 / 0.22);
+                    --hi: #f2f2ee;
+                    --on-hi: #111;
+                }
+            }
+            /* Liquid Glass: see-through, heavy blur, bright rim and specular top edge. */
+            .glass {
+                background: var(--glass);
+                backdrop-filter: blur(22px) saturate(1.8);
+                -webkit-backdrop-filter: blur(22px) saturate(1.8);
+                border: 1px solid var(--rim);
+                box-shadow:
+                    inset 0 1px 1px rgb(255 255 255 / 0.8),
+                    inset 0 -1px 2px rgb(255 255 255 / 0.25),
+                    0 16px 40px -10px rgb(0 0 0 / 0.35);
+            }
+            @media (prefers-color-scheme: dark) {
+                .glass {
+                    box-shadow:
+                        inset 0 1px 1px rgb(255 255 255 / 0.25),
+                        inset 0 -1px 2px rgb(255 255 255 / 0.08),
+                        0 16px 40px -10px rgb(0 0 0 / 0.6);
+                }
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                background: var(--paper);
+                color: var(--ink);
+                font: 17px/1.5 var(--sans);
+                -webkit-font-smoothing: antialiased;
+            }
+            a {
+                color: inherit;
+            }
+            .wrap {
+                max-width: 1080px;
+                margin: 0 auto;
+                padding: 0 24px;
+            }
+            .mark {
+                width: 1em;
+                height: auto;
+                vertical-align: middle;
+                overflow: visible;
+            }
 
-  /* nav */
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; font: 800 22px var(--round); text-decoration: none; letter-spacing: -.02em; }
-  .brand .mark { width: 52px; }
-  .brand .waves { display: none; }
-  a.src { display: inline-flex; color: var(--muted); }
-  a.src:hover { color: var(--ink); }
-  .tg { width: 24px; height: 24px; fill: currentColor; }
-  footer .tg { width: 20px; height: 20px; }
-  footer span:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  footer a { white-space: nowrap; }
+            /* nav */
+            nav {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 22px 0;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font: 800 22px var(--round);
+                text-decoration: none;
+                letter-spacing: -0.02em;
+            }
+            .brand .mark {
+                width: 52px;
+            }
+            .brand .waves {
+                display: none;
+            }
+            a.src {
+                display: inline-flex;
+                color: var(--muted);
+            }
+            a.src:hover {
+                color: var(--ink);
+            }
+            .tg {
+                width: 24px;
+                height: 24px;
+                fill: currentColor;
+            }
+            footer .tg {
+                width: 20px;
+                height: 20px;
+            }
+            footer span:last-child {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 10px;
+            }
+            footer a {
+                white-space: nowrap;
+            }
 
-  /* hero */
-  .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; padding: 48px 0 72px; }
-  .hero > * { min-width: 0; }
-  h1 { font: 800 clamp(44px, 6.4vw, 72px)/1.02 var(--round); letter-spacing: -.035em; margin: 0 0 20px; text-wrap: balance; }
-  h1 em { font-style: normal; text-decoration: underline wavy; text-decoration-thickness: .06em; text-underline-offset: .14em; }
-  .sub { font-size: 20px; color: var(--muted); margin: 0 0 32px; max-width: 26ch; text-wrap: balance; }
-  .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--paper); padding: 15px 26px;
-         border-radius: 999px; font: 700 17px var(--round); text-decoration: none; transition: transform .15s; }
-  .cta:hover { transform: translateY(-2px) rotate(-1.5deg); }
-  .cta svg { width: 18px; }
-  .cta.phone { display: none; font: 700 17px var(--round); border: 0; cursor: pointer; }
-  /* A phone can't run Purr: offer to send the link to a Mac. */
-  @media (hover: none) and (pointer: coarse) { .cta.mac { display: none; } .cta.phone { display: inline-flex; } }
-  .needs { font-size: 14px; color: var(--muted); margin: 16px 0 0; max-width: 420px; }
-  .needs summary { cursor: pointer; list-style: none; }
-  .needs summary::-webkit-details-marker { display: none; }
-  .needs summary span { text-decoration: underline; text-underline-offset: 3px; margin-left: 4px; }
-  .needs p { margin: 6px 0 0; }
+            /* hero */
+            .hero {
+                display: grid;
+                grid-template-columns: 1fr 1.15fr;
+                gap: 56px;
+                align-items: center;
+                padding: 48px 0 72px;
+            }
+            .hero > * {
+                min-width: 0;
+            }
+            h1 {
+                font: 800 clamp(44px, 6.4vw, 72px)/1.02 var(--round);
+                letter-spacing: -0.035em;
+                margin: 0 0 20px;
+                text-wrap: balance;
+            }
+            h1 em {
+                font-style: normal;
+                text-decoration: underline wavy;
+                text-decoration-thickness: 0.06em;
+                text-underline-offset: 0.14em;
+            }
+            .sub {
+                font-size: 20px;
+                color: var(--muted);
+                margin: 0 0 32px;
+                max-width: 26ch;
+                text-wrap: balance;
+            }
+            .cta {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                background: var(--ink);
+                color: var(--paper);
+                padding: 15px 26px;
+                border-radius: 999px;
+                font: 700 17px var(--round);
+                text-decoration: none;
+                transition: transform 0.15s;
+            }
+            .cta:hover {
+                transform: translateY(-2px) rotate(-1.5deg);
+            }
+            .cta svg {
+                width: 18px;
+            }
+            .cta.phone {
+                display: none;
+                font: 700 17px var(--round);
+                border: 0;
+                cursor: pointer;
+            }
+            /* A phone can't run Purr: offer to send the link to a Mac. */
+            @media (hover: none) and (pointer: coarse) {
+                .cta.mac {
+                    display: none;
+                }
+                .cta.phone {
+                    display: inline-flex;
+                }
+            }
+            .needs {
+                font-size: 14px;
+                color: var(--muted);
+                margin: 16px 0 0;
+                max-width: 420px;
+            }
+            .needs summary {
+                cursor: pointer;
+                list-style: none;
+            }
+            .needs summary::-webkit-details-marker {
+                display: none;
+            }
+            .needs summary span {
+                text-decoration: underline;
+                text-underline-offset: 3px;
+                margin-left: 4px;
+            }
+            .needs p {
+                margin: 6px 0 0;
+            }
 
-  /* fundraiser: GitHub Sponsors pink and heart (Octicons heart-fill) */
-  :root { --pink: #bf3989; }
-  @media (prefers-color-scheme: dark) { :root { --pink: #db61a2; } }
-  .fund { margin-top: 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; }
-  .fund h2 { display: flex; align-items: center; gap: 8px; font: 700 16px var(--round); margin: 0 0 4px; }
-  .fund p { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
-  .heart { width: 16px; height: 16px; fill: var(--pink); flex: none; }
-  .fund-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
-  .fund-row b { color: var(--ink); }
-  .sponsor { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
-             font: 600 14px var(--round); color: var(--ink); text-decoration: none; transition: border-color .15s; }
-  .sponsor:hover { border-color: var(--pink); }
-  footer a.sp { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
-  footer a.sp:hover { color: var(--ink); }
+            /* fundraiser: GitHub Sponsors pink and heart (Octicons heart-fill) */
+            :root {
+                --pink: #bf3989;
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --pink: #db61a2;
+                }
+            }
+            .fund {
+                margin-top: 22px;
+                padding: 16px 18px;
+                border: 1px solid var(--line);
+                border-radius: 16px;
+            }
+            .fund h2 {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font: 700 16px var(--round);
+                margin: 0 0 4px;
+            }
+            .fund p {
+                font-size: 14px;
+                color: var(--muted);
+                margin: 0 0 12px;
+            }
+            .heart {
+                width: 16px;
+                height: 16px;
+                fill: var(--pink);
+                flex: none;
+            }
+            .fund-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                font-size: 14px;
+                color: var(--muted);
+            }
+            .fund-row b {
+                color: var(--ink);
+            }
+            .sponsor {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 7px 14px;
+                border: 1px solid var(--line);
+                border-radius: 999px;
+                font: 600 14px var(--round);
+                color: var(--ink);
+                text-decoration: none;
+                transition: border-color 0.15s;
+            }
+            .sponsor:hover {
+                border-color: var(--pink);
+            }
+            footer a.sp {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                text-decoration: none;
+            }
+            footer a.sp:hover {
+                color: var(--ink);
+            }
 
-  /* After a click on Download: how to open a build that Apple hasn't signed. */
-  #steps { width: min(460px, calc(100% - 32px)); padding: 26px 26px 22px; border: 1px solid var(--line); border-radius: 22px;
-           background: var(--paper); color: var(--ink); box-shadow: 0 24px 60px -12px rgb(0 0 0 / .4); }
-  #steps:modal { overscroll-behavior: contain; }
-  #steps::backdrop { background: rgb(0 0 0 / .35); backdrop-filter: blur(4px); overflow: hidden; overscroll-behavior: contain; }
-  #steps h1 { font: 800 24px var(--round); letter-spacing: -.02em; margin: 0 0 6px; }
-  #steps > p { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
-  #steps ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; }
-  #steps li .mark { width: 1.6em; margin-left: 2px; }
-  #steps .term { font-size: 13px; margin: 14px 0 0; }
-  #steps code { font: 12px ui-monospace, Menlo, monospace; background: var(--line); padding: 2px 6px; border-radius: 6px; user-select: all; overflow-wrap: anywhere; }
-  #steps .risk { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
-  #steps form { display: flex; justify-content: flex-end; margin-top: 18px; }
-  #steps form button { all: unset; cursor: pointer; padding: 10px 22px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 15px var(--round); }
-  #steps form button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+            /* After a click on Download: how to open a build that Apple hasn't signed. */
+            #steps {
+                width: min(460px, calc(100% - 32px));
+                padding: 26px 26px 22px;
+                border: 1px solid var(--line);
+                border-radius: 22px;
+                background: var(--paper);
+                color: var(--ink);
+                box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.4);
+            }
+            #steps:modal {
+                overscroll-behavior: contain;
+            }
+            #steps::backdrop {
+                background: rgb(0 0 0 / 0.35);
+                backdrop-filter: blur(4px);
+                overflow: hidden;
+                overscroll-behavior: contain;
+            }
+            #steps h1 {
+                font: 800 24px var(--round);
+                letter-spacing: -0.02em;
+                margin: 0 0 6px;
+            }
+            #steps > p {
+                color: var(--muted);
+                font-size: 15px;
+                margin: 0 0 14px;
+            }
+            #steps ol {
+                margin: 0;
+                padding-left: 22px;
+                display: grid;
+                gap: 8px;
+                font-size: 15px;
+            }
+            #steps li .mark {
+                width: 1.6em;
+                margin-left: 2px;
+            }
+            #steps .term {
+                font-size: 13px;
+                margin: 14px 0 0;
+            }
+            #steps code {
+                font:
+                    12px ui-monospace,
+                    Menlo,
+                    monospace;
+                background: var(--line);
+                padding: 2px 6px;
+                border-radius: 6px;
+                user-select: all;
+                overflow-wrap: anywhere;
+            }
+            #steps .risk {
+                font-size: 13px;
+                color: var(--muted);
+                margin: 14px 0 0;
+            }
+            #steps form {
+                display: flex;
+                justify-content: flex-end;
+                margin-top: 18px;
+            }
+            #steps form button {
+                all: unset;
+                cursor: pointer;
+                padding: 10px 22px;
+                border-radius: 999px;
+                background: var(--ink);
+                color: var(--paper);
+                font: 700 15px var(--round);
+            }
+            #steps form button:focus-visible {
+                outline: 2px solid var(--ink);
+                outline-offset: 2px;
+            }
 
-  /* ?og: the link preview image, rendered by scripts/og.sh. */
-  .url { display: none; font: 700 22px var(--round); color: var(--muted); margin: 0; }
-  .og .url { display: block; }
-  .og .src, .og .hint, .og .cta, .og .needs { display: none; }
-  /* ?story: the same, as a 9:16 Instagram story, clear of the app's top and bottom bars. */
-  .story nav, .story footer { display: none; }
-  .story .wrap { min-height: 100vh; display: grid; align-content: center; padding: 0 32px 44px; }
-  .story .hero { padding: 0; gap: 40px; }
-  .story .screen { height: 410px; }
-  .story h1 { font-size: 60px; }
-  .story .sub { display: none; }
-  .story .url { font-size: 24px; margin-top: 14px; }
+            /* ?og: the link preview image, rendered by scripts/og.sh. */
+            .url {
+                display: none;
+                font: 700 22px var(--round);
+                color: var(--muted);
+                margin: 0;
+            }
+            .og .url {
+                display: block;
+            }
+            .og .src,
+            .og .hint,
+            .og .cta,
+            .og .needs {
+                display: none;
+            }
+            /* ?story: the same, as a 9:16 Instagram story, clear of the app's top and bottom bars. */
+            .story nav,
+            .story footer {
+                display: none;
+            }
+            .story .wrap {
+                min-height: 100vh;
+                display: grid;
+                align-content: center;
+                padding: 0 32px 44px;
+            }
+            .story .hero {
+                padding: 0;
+                gap: 40px;
+            }
+            .story .screen {
+                height: 410px;
+            }
+            .story h1 {
+                font-size: 60px;
+            }
+            .story .sub {
+                display: none;
+            }
+            .story .url {
+                font-size: 24px;
+                margin-top: 14px;
+            }
 
-  /* the Mac screen */
-  .screen { position: relative; height: 480px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
-            box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 24px 60px -12px rgb(0 0 0 / .25);
-            background: radial-gradient(55% 65% at 80% 35%, #8e8e89, transparent 70%), radial-gradient(70% 60% at 5% 95%, #a9a9a4, transparent 70%),
-                        linear-gradient(160deg, #f3f3f0, #d2d2cd); }
-  @media (prefers-color-scheme: dark) {
-    .screen { background: radial-gradient(55% 65% at 80% 35%, #5c5c58, transparent 70%), radial-gradient(70% 60% at 5% 95%, #3c3c39, transparent 70%),
-                          linear-gradient(160deg, #2c2c2a, #0d0d0d); }
-  }
-  .screen .wallcat { position: absolute; width: 46%; left: 4%; bottom: 7%; color: rgb(0 0 0 / .16); rotate: -6deg; }
-  @media (prefers-color-scheme: dark) { .screen .wallcat { color: rgb(255 255 255 / .12); } }
-  .screen.purring { animation: purr .08s steps(2) infinite; }
-  @keyframes purr { 50% { translate: .7px -.5px; } }
-  @media (prefers-reduced-motion: reduce) { .screen.purring { animation: none; } }
+            /* the Mac screen */
+            .screen {
+                position: relative;
+                height: 480px;
+                border-radius: 16px;
+                overflow: hidden;
+                border: 1px solid var(--line);
+                box-shadow:
+                    0 1px 2px rgb(0 0 0 / 0.06),
+                    0 24px 60px -12px rgb(0 0 0 / 0.25);
+                background:
+                    radial-gradient(
+                        55% 65% at 80% 35%,
+                        #8e8e89,
+                        transparent 70%
+                    ),
+                    radial-gradient(
+                        70% 60% at 5% 95%,
+                        #a9a9a4,
+                        transparent 70%
+                    ),
+                    linear-gradient(160deg, #f3f3f0, #d2d2cd);
+            }
+            @media (prefers-color-scheme: dark) {
+                .screen {
+                    background:
+                        radial-gradient(
+                            55% 65% at 80% 35%,
+                            #5c5c58,
+                            transparent 70%
+                        ),
+                        radial-gradient(
+                            70% 60% at 5% 95%,
+                            #3c3c39,
+                            transparent 70%
+                        ),
+                        linear-gradient(160deg, #2c2c2a, #0d0d0d);
+                }
+            }
+            .screen .wallcat {
+                position: absolute;
+                width: 46%;
+                left: 4%;
+                bottom: 7%;
+                color: rgb(0 0 0 / 0.16);
+                rotate: -6deg;
+            }
+            @media (prefers-color-scheme: dark) {
+                .screen .wallcat {
+                    color: rgb(255 255 255 / 0.12);
+                }
+            }
+            .screen.purring {
+                animation: purr 0.08s steps(2) infinite;
+            }
+            @keyframes purr {
+                50% {
+                    translate: 0.7px -0.5px;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .screen.purring {
+                    animation: none;
+                }
+            }
 
-  .bar { position: absolute; inset: 0 0 auto; height: 30px; display: flex; align-items: center; gap: 18px; padding: 0 12px 0 18px;
-         font: 500 13px var(--sans); color: var(--ink); }
-  .bar b { font-weight: 700; }
-  .bar .spacer { flex: 1; }
-  .bar .left span:not(:first-child) { margin-left: 18px; }
-  .bar svg.sys { height: 14px; }
-  .bar .time { white-space: nowrap; }
-  .pet { all: unset; cursor: pointer; display: grid; place-items: center; height: 24px; padding: 0 6px; border-radius: 6px; }
-  .pet .mark { width: 32px; }
-  .pet .waves { visibility: hidden; }
-  .purring .pet .waves { visibility: visible; }
-  .pet[aria-expanded="true"] { background: var(--glass); box-shadow: inset 0 0 0 1px var(--rim), inset 0 1px 1px rgb(255 255 255 / .6); }
-  .pet:focus-visible { outline: 2px solid var(--ink); }
+            .bar {
+                position: absolute;
+                inset: 0 0 auto;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                padding: 0 12px 0 18px;
+                font: 500 13px var(--sans);
+                color: var(--ink);
+            }
+            .bar b {
+                font-weight: 700;
+            }
+            .bar .spacer {
+                flex: 1;
+            }
+            .bar .left span:not(:first-child) {
+                margin-left: 18px;
+            }
+            .bar svg.sys {
+                height: 14px;
+            }
+            .bar .time {
+                white-space: nowrap;
+            }
+            .pet {
+                all: unset;
+                cursor: pointer;
+                display: grid;
+                place-items: center;
+                height: 24px;
+                padding: 0 6px;
+                border-radius: 6px;
+            }
+            .pet .mark {
+                width: 32px;
+            }
+            .pet .waves {
+                visibility: hidden;
+            }
+            .purring .pet .waves {
+                visibility: visible;
+            }
+            .pet[aria-expanded="true"] {
+                background: var(--glass);
+                box-shadow:
+                    inset 0 0 0 1px var(--rim),
+                    inset 0 1px 1px rgb(255 255 255 / 0.6);
+            }
+            .pet:focus-visible {
+                outline: 2px solid var(--ink);
+            }
 
-  /* the menu */
-  .menu { position: absolute; top: 34px; right: 12px; width: min(300px, calc(100% - 24px)); padding: 6px; border-radius: 16px;
-          font: 13px/1.25 var(--sans); }
-  .menu h3 { margin: 4px 10px 3px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
-  .menu hr { border: 0; border-top: 1px solid rgb(127 127 127 / .22); margin: 5px 10px; }
-  .row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 14px 34px 1fr; gap: 8px; align-items: center;
-         width: 100%; padding: 5px 10px 5px 6px; border-radius: 9px; cursor: pointer; }
-  .row small { display: block; color: var(--muted); font-size: 11.5px; }
-  .row .check { visibility: hidden; font-size: 12px; }
-  .row[aria-checked="true"] .check { visibility: visible; }
-  .row svg { width: 34px; height: 16px; }
-  .row:hover, .row:focus-visible { background: var(--hi); color: var(--on-hi); }
-  .row:hover small, .row:focus-visible small { color: inherit; opacity: .75; }
-  .row.quit { display: flex; justify-content: space-between; padding-left: 28px; }
-  .row.quit kbd { font: inherit; opacity: .55; }
-  .strength { display: flex; align-items: center; gap: 8px; padding: 4px 14px 6px 28px; }
-  .strength svg { width: 14px; flex: none; }
-  .strength input { flex: 1; accent-color: var(--ink); }
-  .toast { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; padding: 9px 16px; border-radius: 999px;
-           font: 600 13px var(--round); opacity: 0; transition: opacity .3s; pointer-events: none; }
-  .toast.show { opacity: 1; }
+            /* the menu */
+            .menu {
+                position: absolute;
+                top: 34px;
+                right: 12px;
+                width: min(300px, calc(100% - 24px));
+                padding: 6px;
+                border-radius: 16px;
+                font: 13px/1.25 var(--sans);
+            }
+            .menu h3 {
+                margin: 4px 10px 3px;
+                font-size: 11.5px;
+                font-weight: 600;
+                color: var(--muted);
+            }
+            .menu hr {
+                border: 0;
+                border-top: 1px solid rgb(127 127 127 / 0.22);
+                margin: 5px 10px;
+            }
+            .row {
+                all: unset;
+                box-sizing: border-box;
+                display: grid;
+                grid-template-columns: 14px 34px 1fr;
+                gap: 8px;
+                align-items: center;
+                width: 100%;
+                padding: 5px 10px 5px 6px;
+                border-radius: 9px;
+                cursor: pointer;
+            }
+            .row small {
+                display: block;
+                color: var(--muted);
+                font-size: 11.5px;
+            }
+            .row .check {
+                visibility: hidden;
+                font-size: 12px;
+            }
+            .row[aria-checked="true"] .check {
+                visibility: visible;
+            }
+            .row svg {
+                width: 34px;
+                height: 16px;
+            }
+            .row:hover,
+            .row:focus-visible {
+                background: var(--hi);
+                color: var(--on-hi);
+            }
+            .row:hover small,
+            .row:focus-visible small {
+                color: inherit;
+                opacity: 0.75;
+            }
+            .row.quit {
+                display: flex;
+                justify-content: space-between;
+                padding-left: 28px;
+            }
+            .row.quit kbd {
+                font: inherit;
+                opacity: 0.55;
+            }
+            .strength {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 4px 14px 6px 28px;
+            }
+            .strength svg {
+                width: 14px;
+                flex: none;
+            }
+            .strength input {
+                flex: 1;
+                accent-color: var(--ink);
+            }
+            .toast {
+                position: absolute;
+                left: 50%;
+                bottom: 18px;
+                translate: -50% 0;
+                padding: 9px 16px;
+                border-radius: 999px;
+                font: 600 13px var(--round);
+                opacity: 0;
+                transition: opacity 0.3s;
+                pointer-events: none;
+            }
+            .toast.show {
+                opacity: 1;
+            }
 
-  .hint { position: absolute; top: -48px; right: 196px; font: 700 15px var(--round); color: var(--muted); display: flex; gap: 4px; align-items: flex-end;
-          rotate: -4deg; animation: bob 2.4s ease-in-out infinite; pointer-events: none; }
-  .hint svg { width: 34px; translate: 0 18px; }
-  @keyframes bob { 50% { translate: 0 -4px; } }
-  .stage { position: relative; }
+            .hint {
+                position: absolute;
+                top: -48px;
+                right: 196px;
+                font: 700 15px var(--round);
+                color: var(--muted);
+                display: flex;
+                gap: 4px;
+                align-items: flex-end;
+                rotate: -4deg;
+                animation: bob 2.4s ease-in-out infinite;
+                pointer-events: none;
+            }
+            .hint svg {
+                width: 34px;
+                translate: 0 18px;
+            }
+            @keyframes bob {
+                50% {
+                    translate: 0 -4px;
+                }
+            }
+            .stage {
+                position: relative;
+            }
 
-  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-           font-size: 15px; color: var(--muted); }
-  footer .mark { width: 34px; margin-right: 6px; }
-  footer .waves { display: none; }
+            footer {
+                border-top: 1px solid var(--line);
+                padding: 28px 0 40px;
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 12px;
+                font-size: 15px;
+                color: var(--muted);
+            }
+            footer .mark {
+                width: 34px;
+                margin-right: 6px;
+            }
+            footer .waves {
+                display: none;
+            }
 
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; gap: 72px; padding-top: 24px; }
-    .bar .left span:not(:first-child), .bar .sys.wifi { display: none; }
-    .hint { right: 150px; }
-  }
-</style>
-</head>
-<body>
-<!-- The Purr mark, from assets/logo.svg. scripts/icon.sh rewrites the lines between the markers. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<!-- GitHub Sponsors heart: Octicons heart-fill-16, MIT License, GitHub Inc. -->
-<symbol id="heart" viewBox="0 0 16 16"><path d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"/></symbol>
-<!-- mark:start -->
-  <!-- The Purr mark: one solid cat head. Eyes, nose and mouth are cut out (mask), so it
+            @media (max-width: 860px) {
+                .hero {
+                    grid-template-columns: 1fr;
+                    gap: 72px;
+                    padding-top: 24px;
+                }
+                .bar .left span:not(:first-child),
+                .bar .sys.wifi {
+                    display: none;
+                }
+                .hint {
+                    right: 150px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- The Purr mark, from assets/logo.svg. scripts/icon.sh rewrites the lines between the markers. -->
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+            <defs>
+                <!-- GitHub Sponsors heart: Octicons heart-fill-16, MIT License, GitHub Inc. -->
+                <symbol id="heart" viewBox="0 0 16 16">
+                    <path
+                        d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"
+                    />
+                </symbol>
+                <!-- mark:start -->
+                <!-- The Purr mark: one solid cat head. Eyes, nose and mouth are cut out (mask), so it
        works as a macOS template image and on any background. -->
-  <defs>
-    <mask id="face">
-      <rect x="-40" y="-10" width="180" height="120" fill="#fff"/>
-      <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M27 57 Q34.5 47 42 57" stroke-width="7"/>
-        <path d="M58 57 Q65.5 47 73 57" stroke-width="7"/>
-        <path d="M50 70 q-4 6.5 -10 3.5 M50 70 q4 6.5 10 3.5" stroke-width="4"/>
-      </g>
-      <path d="M44.5 63 h11 q2 0 0.8 1.8 l-4.2 5 q-1.1 1.2 -2.2 0 l-4.2 -5 q-1.2 -1.8 0.8 -1.8z" fill="#000"/>
-    </mask>
-  </defs>
-  <g id="cat" mask="url(#face)" fill="currentColor">
-    <path d="M50 94 C21 94 6 79 6 59 C6 47 10 39 14 33 L13 10 Q13 3 19 6 L36 19 Q50 15 64 19 L81 6 Q87 3 87 10 L86 33 C90 39 94 47 94 59 C94 79 79 94 50 94Z"/>
-    <g stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
-      <path d="M14 66 L-6 62"/><path d="M14 74 L-5 79"/>
-      <path d="M86 66 L106 62"/><path d="M86 74 L105 79"/>
-    </g>
-  </g>
-  <!-- purr waves: shown while purring -->
-  <g id="waves" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
-    <path d="M-16 34 q-9 14 0 28"/><path d="M-28 26 q-14 22 0 44"/>
-    <path d="M116 34 q9 14 0 28"/><path d="M128 26 q14 22 0 44"/>
-  </g>
-<!-- mark:end -->
-</defs></svg>
+                <defs>
+                    <mask id="face">
+                        <rect
+                            x="-40"
+                            y="-10"
+                            width="180"
+                            height="120"
+                            fill="#fff"
+                        />
+                        <g
+                            fill="none"
+                            stroke="#000"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M27 57 Q34.5 47 42 57" stroke-width="7" />
+                            <path d="M58 57 Q65.5 47 73 57" stroke-width="7" />
+                            <path
+                                d="M50 70 q-4 6.5 -10 3.5 M50 70 q4 6.5 10 3.5"
+                                stroke-width="4"
+                            />
+                        </g>
+                        <path
+                            d="M44.5 63 h11 q2 0 0.8 1.8 l-4.2 5 q-1.1 1.2 -2.2 0 l-4.2 -5 q-1.2 -1.8 0.8 -1.8z"
+                            fill="#000"
+                        />
+                    </mask>
+                </defs>
+                <g id="cat" mask="url(#face)" fill="currentColor">
+                    <path
+                        d="M50 94 C21 94 6 79 6 59 C6 47 10 39 14 33 L13 10 Q13 3 19 6 L36 19 Q50 15 64 19 L81 6 Q87 3 87 10 L86 33 C90 39 94 47 94 59 C94 79 79 94 50 94Z"
+                    />
+                    <g
+                        stroke="currentColor"
+                        stroke-width="3.5"
+                        stroke-linecap="round"
+                    >
+                        <path d="M14 66 L-6 62" />
+                        <path d="M14 74 L-5 79" />
+                        <path d="M86 66 L106 62" />
+                        <path d="M86 74 L105 79" />
+                    </g>
+                </g>
+                <!-- purr waves: shown while purring -->
+                <g
+                    id="waves"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                >
+                    <path d="M-16 34 q-9 14 0 28" />
+                    <path d="M-28 26 q-14 22 0 44" />
+                    <path d="M116 34 q9 14 0 28" />
+                    <path d="M128 26 q14 22 0 44" />
+                </g>
+                <!-- mark:end -->
+            </defs>
+        </svg>
 
-<div class="wrap">
-  <nav>
-    <a class="brand" href="/"><svg class="mark" viewBox="-40 -4 180 104" aria-hidden="true"><use href="#cat"/></svg>Purr</a>
-    <a class="src" href="https://tangled.org/shenoi.dev/purr" aria-label="Source on Tangled" title="Source on Tangled"><svg class="tg" viewBox="0 0 32 32" aria-hidden="true"><use href="#tangled"/></svg></a>
-  </nav>
+        <div class="wrap">
+            <nav>
+                <a class="brand" href="/"
+                    ><svg
+                        class="mark"
+                        viewBox="-40 -4 180 104"
+                        aria-hidden="true"
+                    >
+                        <use href="#cat" /></svg
+                    >Purr</a
+                >
+                <a
+                    class="src"
+                    href="https://tangled.org/shenoi.dev/purr"
+                    aria-label="Source on Tangled"
+                    title="Source on Tangled"
+                    ><svg class="tg" viewBox="0 0 32 32" aria-hidden="true">
+                        <use href="#tangled" /></svg
+                ></a>
+            </nav>
 
-  <main class="hero">
-    <div>
-      <h1>A cat in your <em>lap.</em></h1>
-      <p class="sub">Put your MacBook on your lap, click the cat in the menu bar, and feel it purr.</p>
-      <p class="url">purr.shenoi.dev</p>
-      <a class="cta mac" id="download" href="/download">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>
-        Download for Mac
-      </a>
-      <button class="cta phone" id="share" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H4zM2 20h20"/></svg>
-        Send to my Mac
-      </button>
-      <details class="needs">
-        <summary>macOS 13+ · Force Touch trackpad <span>Which Macs?</span></summary>
-        <p>A MacBook Pro from 2015 on, a MacBook Air from late 2018 on, or a Magic Trackpad 2 or later, with macOS 13 Ventura or later.</p>
-      </details>
-    </div>
+            <main class="hero">
+                <div>
+                    <h1>A cat in your <em>lap.</em></h1>
+                    <p class="sub">Makes your MacBook purr.</p>
+                    <p class="url">purr.shenoi.dev</p>
+                    <a class="cta mac" id="download" href="/download">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 4v12m-5-5 5 5 5-5M5 20h14" />
+                        </svg>
+                        Download for Mac
+                    </a>
+                    <button class="cta phone" id="share" type="button">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M4 6h16v10H4zM2 20h20" />
+                        </svg>
+                        Send to my Mac
+                    </button>
+                    <details class="needs">
+                        <summary>
+                            macOS 13+ · Force Touch trackpad
+                            <span>Which Macs?</span>
+                        </summary>
+                        <p>
+                            A MacBook Pro from 2015 on, a MacBook Air from late
+                            2018 on, or a Magic Trackpad 2 or later, with macOS
+                            13 Ventura or later.
+                        </p>
+                    </details>
+                </div>
 
-    <div class="stage">
-      <div class="hint" aria-hidden="true">Click me for a purr
-        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6c14 0 22 8 24 24m-7-6 7 6 5-8"/></svg>
-      </div>
-      <div class="screen" id="screen">
-        <svg class="wallcat" viewBox="-40 -4 180 104" aria-hidden="true"><use href="#cat"/></svg>
-        <div class="bar">
-          <div class="left"><span><b>Finder</b></span><span>File</span><span>Edit</span><span>View</span><span>Go</span></div>
-          <div class="spacer"></div>
-          <button class="pet" id="pet" aria-expanded="true" aria-label="Pet the cat">
-            <svg class="mark" viewBox="-40 -4 180 104" aria-hidden="true"><use href="#cat"/><use class="waves" href="#waves"/></svg>
-          </button>
-          <svg class="sys wifi" viewBox="0 0 20 15" fill="currentColor" aria-hidden="true"><path d="M10 15l3-3.3a4.5 4.5 0 0 0-6 0z"/><path d="M3.6 8.2l1.6 1.7a7 7 0 0 1 9.6 0l1.6-1.7a9.4 9.4 0 0 0-12.8 0z"/><path d="M.2 4.6l1.6 1.7a12 12 0 0 1 16.4 0l1.6-1.7a14.4 14.4 0 0 0-19.6 0z"/></svg>
-          <svg class="sys" viewBox="0 0 28 13" aria-hidden="true"><rect x=".6" y=".6" width="23" height="11.8" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2.4" y="2.4" width="16" height="8.2" rx="1.8" fill="currentColor"/><path d="M25.5 4.5v4a2 2 0 0 0 0-4z" fill="currentColor" fill-opacity=".45"/></svg>
-          <span class="time" id="clock">Thu 9:41</span>
+                <div class="stage">
+                    <div class="hint" aria-hidden="true">
+                        Click me for a purr
+                        <svg
+                            viewBox="0 0 40 40"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                        >
+                            <path d="M6 6c14 0 22 8 24 24m-7-6 7 6 5-8" />
+                        </svg>
+                    </div>
+                    <div class="screen" id="screen">
+                        <svg
+                            class="wallcat"
+                            viewBox="-40 -4 180 104"
+                            aria-hidden="true"
+                        >
+                            <use href="#cat" />
+                        </svg>
+                        <div class="bar">
+                            <div class="left">
+                                <span><b>Finder</b></span
+                                ><span>File</span><span>Edit</span
+                                ><span>View</span><span>Go</span>
+                            </div>
+                            <div class="spacer"></div>
+                            <button
+                                class="pet"
+                                id="pet"
+                                aria-expanded="true"
+                                aria-label="Pet the cat"
+                            >
+                                <svg
+                                    class="mark"
+                                    viewBox="-40 -4 180 104"
+                                    aria-hidden="true"
+                                >
+                                    <use href="#cat" />
+                                    <use class="waves" href="#waves" />
+                                </svg>
+                            </button>
+                            <svg
+                                class="sys wifi"
+                                viewBox="0 0 20 15"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M10 15l3-3.3a4.5 4.5 0 0 0-6 0z" />
+                                <path
+                                    d="M3.6 8.2l1.6 1.7a7 7 0 0 1 9.6 0l1.6-1.7a9.4 9.4 0 0 0-12.8 0z"
+                                />
+                                <path
+                                    d="M.2 4.6l1.6 1.7a12 12 0 0 1 16.4 0l1.6-1.7a14.4 14.4 0 0 0-19.6 0z"
+                                />
+                            </svg>
+                            <svg
+                                class="sys"
+                                viewBox="0 0 28 13"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x=".6"
+                                    y=".6"
+                                    width="23"
+                                    height="11.8"
+                                    rx="3.4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-opacity=".45"
+                                />
+                                <rect
+                                    x="2.4"
+                                    y="2.4"
+                                    width="16"
+                                    height="8.2"
+                                    rx="1.8"
+                                    fill="currentColor"
+                                />
+                                <path
+                                    d="M25.5 4.5v4a2 2 0 0 0 0-4z"
+                                    fill="currentColor"
+                                    fill-opacity=".45"
+                                />
+                            </svg>
+                            <span class="time" id="clock">Thu 9:41</span>
+                        </div>
+
+                        <div class="menu glass" role="menu" aria-label="Purr">
+                            <h3>Cat</h3>
+                            <div id="cats"></div>
+                            <hr />
+                            <h3>Strength</h3>
+                            <label class="strength">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    aria-hidden="true"
+                                >
+                                    <use href="#paw" />
+                                </svg>
+                                <input
+                                    id="strength"
+                                    type="range"
+                                    min="0.2"
+                                    max="1"
+                                    step="0.01"
+                                    value="0.75"
+                                    aria-label="Strength"
+                                />
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                    aria-hidden="true"
+                                >
+                                    <use href="#paw" />
+                                </svg>
+                            </label>
+                            <hr />
+                            <button class="row quit" id="quit" role="menuitem">
+                                Quit Purr <kbd>⌘Q</kbd>
+                            </button>
+                        </div>
+                        <div class="toast glass" id="toast" role="status"></div>
+                    </div>
+                </div>
+            </main>
+
+            <footer>
+                <span
+                    ><svg
+                        class="mark"
+                        viewBox="-40 -4 180 104"
+                        aria-hidden="true"
+                    >
+                        <use href="#cat" /></svg
+                    >Free, open source. No litter box needed.</span
+                >
+                <span
+                    ><a
+                        class="src"
+                        href="https://tangled.org/shenoi.dev/purr"
+                        aria-label="Source on Tangled"
+                        title="Source on Tangled"
+                        ><svg class="tg" viewBox="0 0 32 32" aria-hidden="true">
+                            <use href="#tangled" /></svg
+                    ></a>
+                    ·
+                    <a
+                        href="https://tangled.org/shenoi.dev/purr/blob/main/LICENSE"
+                        >MIT License</a
+                    >
+                    ·
+                    <a
+                        href="https://tangled.org/shenoi.dev/purr#use-at-your-own-risk"
+                        >Use at your own risk</a
+                    >
+                    ·
+                    <a
+                        class="sp"
+                        href="https://github.com/sponsors/de-sh?frequency=one-time"
+                        ><svg
+                            class="heart"
+                            viewBox="0 0 16 16"
+                            aria-hidden="true"
+                        >
+                            <use href="#heart" /></svg
+                        >Sponsor</a
+                    >
+                    · <a href="https://shenoi.dev">© 2026 shenoi.dev</a></span
+                >
+            </footer>
         </div>
 
-        <div class="menu glass" role="menu" aria-label="Purr">
-          <h3>Cat</h3>
-          <div id="cats"></div>
-          <hr>
-          <h3>Strength</h3>
-          <label class="strength">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#paw"/></svg>
-            <input id="strength" type="range" min="0.2" max="1" step="0.01" value="0.75" aria-label="Strength">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#paw"/></svg>
-          </label>
-          <hr>
-          <button class="row quit" id="quit" role="menuitem">Quit Purr <kbd>⌘Q</kbd></button>
-        </div>
-        <div class="toast glass" id="toast" role="status"></div>
-      </div>
-    </div>
-  </main>
+        <dialog id="steps" closedby="any" aria-labelledby="steps-title">
+            <h1 id="steps-title">Purr is downloading</h1>
+            <p>
+                Apple hasn't signed Purr yet, so macOS stops it the first time.
+                To open it:
+            </p>
+            <ol>
+                <li>
+                    Open <b>Purr.dmg</b> and drag Purr into <b>Applications</b>.
+                </li>
+                <li>
+                    Open Purr. macOS says it can't check it: close that message.
+                </li>
+                <li>
+                    Open <b>System Settings → Privacy &amp; Security</b>, scroll
+                    down, click <b>Open Anyway</b> and confirm.
+                </li>
+                <li>
+                    Look for the cat in your menu bar:
+                    <svg
+                        class="mark"
+                        viewBox="-40 -4 180 104"
+                        aria-hidden="true"
+                    >
+                        <use href="#cat" />
+                    </svg>
+                </li>
+            </ol>
+            <p class="term">
+                Or, in Terminal:
+                <code
+                    >xattr -dr com.apple.quarantine /Applications/Purr.app</code
+                >
+            </p>
+            <p class="risk" id="risk">
+                Purr runs your trackpad's haptic motor nonstop through a private
+                Apple framework. That motor was made for clicks, not hours of
+                purring, so long-term wear is unknown. Purr comes as is, with no
+                warranty: use it at your own risk.
+            </p>
+            <section class="fund" aria-labelledby="fund-title">
+                <h2 id="fund-title">
+                    <svg class="heart" viewBox="0 0 16 16" aria-hidden="true">
+                        <use href="#heart" /></svg
+                    >Tired of these steps?
+                </h2>
+                <p>
+                    A $99 Apple Developer account makes the warning go away for
+                    everyone.
+                </p>
+                <div class="fund-row">
+                    <span>Goal: <b>$99</b></span>
+                    <a
+                        class="sponsor"
+                        href="https://github.com/sponsors/de-sh?frequency=one-time"
+                        ><svg
+                            class="heart"
+                            viewBox="0 0 16 16"
+                            aria-hidden="true"
+                        >
+                            <use href="#heart" /></svg
+                        >Sponsor $10</a
+                    >
+                </div>
+            </section>
+            <form method="dialog"><button autofocus>Got it</button></form>
+        </dialog>
 
-  <footer>
-    <span><svg class="mark" viewBox="-40 -4 180 104" aria-hidden="true"><use href="#cat"/></svg>Free, open source. No litter box needed.</span>
-    <span><a class="src" href="https://tangled.org/shenoi.dev/purr" aria-label="Source on Tangled" title="Source on Tangled"><svg class="tg" viewBox="0 0 32 32" aria-hidden="true"><use href="#tangled"/></svg></a> · <a href="https://tangled.org/shenoi.dev/purr/blob/main/LICENSE">MIT License</a> · <a href="https://tangled.org/shenoi.dev/purr#use-at-your-own-risk">Use at your own risk</a> · <a class="sp" href="https://github.com/sponsors/de-sh?frequency=one-time"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Sponsor</a> · <a href="https://shenoi.dev">© 2026 shenoi.dev</a></span>
-  </footer>
-</div>
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+            <defs>
+                <!-- Tangled logo, from tangled.org/favicon-light.svg -->
+                <path
+                    id="tangled"
+                    fill-rule="evenodd"
+                    d="M15.0788 2.28032C17.1268 0.00211406 20.6953 -0.671906 23.4196 0.727584C25.4977 1.72302 26.9835 3.8 27.3444 6.0645C29.3219 6.85907 30.9877 8.48006 31.6413 10.5372C32.0782 11.8105 32.0922 13.2131 31.8092 14.5206C31.3035 16.5612 29.8673 18.2986 28.0084 19.2481C28.0129 19.6112 29.2035 22.2301 29.0045 24.2061C28.9609 26.6763 27.3985 29.0172 25.2321 30.1543C23.9679 30.8944 22.4694 30.8808 21.0963 30.8663C20.0561 30.8577 19.2621 30.5546 18.401 30.0274C17.1663 29.3758 16.2235 28.281 15.5495 27.0743C14.4787 28.4068 13.0472 29.2151 11.445 29.6719C10.7627 29.8706 9.56729 30.0724 7.58658 29.3526C4.73221 28.3907 2.65311 25.4114 2.88931 22.376C2.84608 21.1179 3.30358 19.8829 3.95181 18.8213C2.2223 17.8903 0.81231 16.3268 0.272122 14.4102C-0.0560871 13.3608 -0.042258 12.2301 0.0787624 11.1514C0.512215 8.6045 2.41664 6.38944 4.8688 5.59282C5.84756 3.3558 7.98326 1.68746 10.403 1.3477C12.0097 1.1233 13.6731 1.46128 15.0788 2.28032ZM17.779 9.11821C16.3306 10.5997 15.0034 10.5502 13.7213 9.37602C13.4332 9.1121 12.8825 10.9869 10.9528 9.92485C9.84421 10.8565 8.98497 11.7535 8.22329 13.044C7.48328 14.4349 6.70817 15.6702 6.64126 17.1807C6.60915 18.0637 7.29704 18.9888 8.22915 18.917C9.16076 19.0005 9.79525 18.0813 10.5006 17.6993L10.5856 18.6377C10.6828 19.5863 10.8279 20.5568 11.1393 21.459C11.616 23.0157 13.2948 24.0049 14.8834 23.7784C14.9926 23.7698 15.1628 23.7557 15.1725 23.7549C16.9248 23.5592 18.0743 22.0265 18.9665 20.6465C19.3881 20.018 19.7099 19.3145 20.0299 18.6456L20.1833 18.8028C20.5377 19.1984 20.8792 19.7672 21.4538 19.917C22.1452 20.133 22.9561 19.9581 23.3795 19.3282C24.1897 17.8124 23.7908 15.9829 23.319 14.4122C23.0284 13.51 22.6469 12.5839 21.9215 11.9444C22.0761 10.8499 21.4296 9.73796 20.5104 9.16508C19.727 9.79163 18.5348 9.78843 17.779 9.11821ZM16.2057 13.667C16.6784 13.0198 17.8313 13.2694 17.8825 14.0997C17.8486 14.935 17.4658 15.7669 17.5114 16.6329C17.4122 17.3559 17.5832 18.1682 17.2643 18.8291C17.0027 19.1947 16.4701 19.3014 16.0827 19.1065C15.2305 18.5826 15.6402 17.4451 15.6061 16.6192C15.6909 15.6226 15.759 14.575 16.2057 13.667ZM12.443 13.7022C13.1652 13.1972 14.1479 14.0622 13.8063 14.8565C13.4421 15.8602 13.6814 16.9569 13.6891 17.9747C13.5512 18.5751 12.9104 18.8937 12.36 18.6299C11.5577 18.1929 11.812 17.0943 11.6862 16.3301C11.7906 15.4453 11.7044 14.3227 12.443 13.7022Z"
+                />
+                <g id="paw">
+                    <ellipse cx="12" cy="16" rx="5" ry="4.2" />
+                    <circle cx="5.5" cy="10" r="2.2" />
+                    <circle cx="9.5" cy="6" r="2.2" />
+                    <circle cx="14.5" cy="6" r="2.2" />
+                    <circle cx="18.5" cy="10" r="2.2" />
+                </g>
+            </defs>
+        </svg>
 
-<dialog id="steps" closedby="any" aria-labelledby="steps-title">
-  <h1 id="steps-title">Purr is downloading</h1>
-  <p>Apple hasn't signed Purr yet, so macOS stops it the first time. To open it:</p>
-  <ol>
-    <li>Open <b>Purr.dmg</b> and drag Purr into <b>Applications</b>.</li>
-    <li>Open Purr. macOS says it can't check it: close that message.</li>
-    <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> and confirm.</li>
-    <li>Look for the cat in your menu bar: <svg class="mark" viewBox="-40 -4 180 104" aria-hidden="true"><use href="#cat"/></svg></li>
-  </ol>
-  <p class="term">Or, in Terminal: <code>xattr -dr com.apple.quarantine /Applications/Purr.app</code></p>
-  <p class="risk" id="risk">Purr runs your trackpad's haptic motor nonstop through a private Apple framework. That motor was made for clicks, not hours of purring, so long-term wear is unknown. Purr comes as is, with no warranty: use it at your own risk.</p>
-  <section class="fund" aria-labelledby="fund-title">
-    <h2 id="fund-title"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Tired of these steps?</h2>
-    <p>A $99 Apple Developer account makes the warning go away for everyone.</p>
-    <div class="fund-row">
-      <span>Goal: <b>$99</b></span>
-      <a class="sponsor" href="https://github.com/sponsors/de-sh?frequency=one-time"><svg class="heart" viewBox="0 0 16 16" aria-hidden="true"><use href="#heart"/></svg>Sponsor $10</a>
-    </div>
-  </section>
-  <form method="dialog"><button autofocus>Got it</button></form>
-</dialog>
+        <script>
+            // The cats, as in Sources/Purr/Purr.swift: keep the two in step.
+            // Breaths: [seconds, purrs per second, loudness]. Tones: [wave, Hz, amount].
+            const CATS = [
+                {
+                    name: "Mr. Beans",
+                    line: "The classic purr. Steady and warm.",
+                    inhale: [1.1, 27, 0.6],
+                    exhale: [1.5, 23, 1],
+                    gap: 0.15,
+                    jitter: 0.08,
+                    burst: 22,
+                    tones: [
+                        ["sine", 60, 1],
+                        ["sine", 120, 0.5],
+                        ["sine", 180, 0.2],
+                    ],
+                    thump: 0.25,
+                    floor: 0.3,
+                },
+                {
+                    name: "Purrito",
+                    line: "A tiny kitten. Fast and fluttery.",
+                    inhale: [0.7, 32, 0.5],
+                    exhale: [0.9, 29, 0.7],
+                    gap: 0.08,
+                    jitter: 0.12,
+                    burst: 14,
+                    tones: [
+                        ["sine", 110, 1],
+                        ["sine", 220, 0.4],
+                    ],
+                    thump: 0.1,
+                    floor: 0.4,
+                },
+                {
+                    name: "Minister of Mice",
+                    line: "Old and dignified. Deep, slow rumble.",
+                    inhale: [1.6, 21, 0.7],
+                    exhale: [2.2, 19, 1],
+                    gap: 0.3,
+                    jitter: 0.04,
+                    burst: 32,
+                    tones: [
+                        ["sine", 45, 1],
+                        ["sawtooth", 90, 0.4],
+                        ["sine", 135, 0.2],
+                    ],
+                    thump: 0.4,
+                    floor: 0.25,
+                },
+                {
+                    name: "Sir Loafs-a-Lot",
+                    line: "Half asleep. Soft and drifting.",
+                    inhale: [2, 22, 0.35],
+                    exhale: [2.6, 20, 0.6],
+                    gap: 0.5,
+                    jitter: 0.18,
+                    burst: 24,
+                    tones: [
+                        ["sine", 55, 1],
+                        ["sine", 110, 0.3],
+                    ],
+                    thump: 0.15,
+                    floor: 0.1,
+                },
+                {
+                    name: "Chairman Meow",
+                    line: "Full motorboat. Never stops for breath.",
+                    inhale: [1, 26, 0.9],
+                    exhale: [1.2, 25, 1],
+                    gap: 0.04,
+                    jitter: 0.05,
+                    burst: 26,
+                    tones: [
+                        ["square", 65, 1],
+                        ["sine", 130, 0.5],
+                    ],
+                    thump: 0.5,
+                    floor: 0.75,
+                },
+            ];
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <!-- Tangled logo, from tangled.org/favicon-light.svg -->
-  <path id="tangled" fill-rule="evenodd" d="M15.0788 2.28032C17.1268 0.00211406 20.6953 -0.671906 23.4196 0.727584C25.4977 1.72302 26.9835 3.8 27.3444 6.0645C29.3219 6.85907 30.9877 8.48006 31.6413 10.5372C32.0782 11.8105 32.0922 13.2131 31.8092 14.5206C31.3035 16.5612 29.8673 18.2986 28.0084 19.2481C28.0129 19.6112 29.2035 22.2301 29.0045 24.2061C28.9609 26.6763 27.3985 29.0172 25.2321 30.1543C23.9679 30.8944 22.4694 30.8808 21.0963 30.8663C20.0561 30.8577 19.2621 30.5546 18.401 30.0274C17.1663 29.3758 16.2235 28.281 15.5495 27.0743C14.4787 28.4068 13.0472 29.2151 11.445 29.6719C10.7627 29.8706 9.56729 30.0724 7.58658 29.3526C4.73221 28.3907 2.65311 25.4114 2.88931 22.376C2.84608 21.1179 3.30358 19.8829 3.95181 18.8213C2.2223 17.8903 0.81231 16.3268 0.272122 14.4102C-0.0560871 13.3608 -0.042258 12.2301 0.0787624 11.1514C0.512215 8.6045 2.41664 6.38944 4.8688 5.59282C5.84756 3.3558 7.98326 1.68746 10.403 1.3477C12.0097 1.1233 13.6731 1.46128 15.0788 2.28032ZM17.779 9.11821C16.3306 10.5997 15.0034 10.5502 13.7213 9.37602C13.4332 9.1121 12.8825 10.9869 10.9528 9.92485C9.84421 10.8565 8.98497 11.7535 8.22329 13.044C7.48328 14.4349 6.70817 15.6702 6.64126 17.1807C6.60915 18.0637 7.29704 18.9888 8.22915 18.917C9.16076 19.0005 9.79525 18.0813 10.5006 17.6993L10.5856 18.6377C10.6828 19.5863 10.8279 20.5568 11.1393 21.459C11.616 23.0157 13.2948 24.0049 14.8834 23.7784C14.9926 23.7698 15.1628 23.7557 15.1725 23.7549C16.9248 23.5592 18.0743 22.0265 18.9665 20.6465C19.3881 20.018 19.7099 19.3145 20.0299 18.6456L20.1833 18.8028C20.5377 19.1984 20.8792 19.7672 21.4538 19.917C22.1452 20.133 22.9561 19.9581 23.3795 19.3282C24.1897 17.8124 23.7908 15.9829 23.319 14.4122C23.0284 13.51 22.6469 12.5839 21.9215 11.9444C22.0761 10.8499 21.4296 9.73796 20.5104 9.16508C19.727 9.79163 18.5348 9.78843 17.779 9.11821ZM16.2057 13.667C16.6784 13.0198 17.8313 13.2694 17.8825 14.0997C17.8486 14.935 17.4658 15.7669 17.5114 16.6329C17.4122 17.3559 17.5832 18.1682 17.2643 18.8291C17.0027 19.1947 16.4701 19.3014 16.0827 19.1065C15.2305 18.5826 15.6402 17.4451 15.6061 16.6192C15.6909 15.6226 15.759 14.575 16.2057 13.667ZM12.443 13.7022C13.1652 13.1972 14.1479 14.0622 13.8063 14.8565C13.4421 15.8602 13.6814 16.9569 13.6891 17.9747C13.5512 18.5751 12.9104 18.8937 12.36 18.6299C11.5577 18.1929 11.812 17.0943 11.6862 16.3301C11.7906 15.4453 11.7044 14.3227 12.443 13.7022Z"/>
-  <g id="paw"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="6" r="2.2"/><circle cx="14.5" cy="6" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/></g>
-</defs></svg>
+            const envelope = (c, t) =>
+                c.floor + (1 - c.floor) * Math.sin(Math.PI * t);
 
-<script>
-// The cats, as in Sources/Purr/Purr.swift: keep the two in step.
-// Breaths: [seconds, purrs per second, loudness]. Tones: [wave, Hz, amount].
-const CATS = [
-  { name: "Mr. Beans", line: "The classic purr. Steady and warm.",
-    inhale: [1.1, 27, .6], exhale: [1.5, 23, 1], gap: .15, jitter: .08, burst: 22, tones: [["sine", 60, 1], ["sine", 120, .5], ["sine", 180, .2]], thump: .25, floor: .3 },
-  { name: "Purrito", line: "A tiny kitten. Fast and fluttery.",
-    inhale: [.7, 32, .5], exhale: [.9, 29, .7], gap: .08, jitter: .12, burst: 14, tones: [["sine", 110, 1], ["sine", 220, .4]], thump: .1, floor: .4 },
-  { name: "Minister of Mice", line: "Old and dignified. Deep, slow rumble.",
-    inhale: [1.6, 21, .7], exhale: [2.2, 19, 1], gap: .3, jitter: .04, burst: 32, tones: [["sine", 45, 1], ["sawtooth", 90, .4], ["sine", 135, .2]], thump: .4, floor: .25 },
-  { name: "Sir Loafs-a-Lot", line: "Half asleep. Soft and drifting.",
-    inhale: [2, 22, .35], exhale: [2.6, 20, .6], gap: .5, jitter: .18, burst: 24, tones: [["sine", 55, 1], ["sine", 110, .3]], thump: .15, floor: .1 },
-  { name: "Chairman Meow", line: "Full motorboat. Never stops for breath.",
-    inhale: [1, 26, .9], exhale: [1.2, 25, 1], gap: .04, jitter: .05, burst: 26, tones: [["square", 65, 1], ["sine", 130, .5]], thump: .5, floor: .75 },
-];
+            // Loudness `s` seconds into the purr, 0 in the pauses (Voice.level(at:) in the app).
+            function level(c, s) {
+                let t = s % (c.inhale[0] + c.exhale[0] + 2 * c.gap);
+                for (const [secs, , loud] of [c.inhale, c.exhale]) {
+                    if (t < secs) return loud * envelope(c, t / secs);
+                    t -= secs + c.gap;
+                    if (t < 0) return 0;
+                }
+                return 0;
+            }
 
-const envelope = (c, t) => c.floor + (1 - c.floor) * Math.sin(Math.PI * t);
+            // Each purr twitch in order: [loudness, seconds to the next one]. Endless.
+            function* twitches(c) {
+                for (;;)
+                    for (const [secs, rate, loud] of [c.inhale, c.exhale]) {
+                        for (let t = 0; t < secs;) {
+                            const wait =
+                                (1 / rate) *
+                                (1 + c.jitter * (2 * Math.random() - 1));
+                            yield [loud * envelope(c, t / secs), wait];
+                            t += wait;
+                        }
+                        yield [0, c.gap];
+                    }
+            }
 
-// Loudness `s` seconds into the purr, 0 in the pauses (Voice.level(at:) in the app).
-function level(c, s) {
-  let t = s % (c.inhale[0] + c.exhale[0] + 2 * c.gap);
-  for (const [secs, , loud] of [c.inhale, c.exhale]) {
-    if (t < secs) return loud * envelope(c, t / secs);
-    t -= secs + c.gap;
-    if (t < 0) return 0;
-  }
-  return 0;
-}
+            // --- menu ---
+            const $ = (id) => document.getElementById(id);
+            let current = 0;
+            $("cats").innerHTML = CATS.map((c, i) => {
+                let d = "";
+                for (let x = 0.5; x < 34; x += 1.5) {
+                    const h = Math.max(0.5, level(c, (x / 34) * 6) * 8);
+                    d += `M${x} ${8 - h}V${8 + h}`;
+                }
+                return (
+                    `<button class="row" role="menuitemradio" aria-checked="${i === current}" data-i="${i}"><span class="check">✓</span>` +
+                    `<svg viewBox="0 0 34 16" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1"/></svg>` +
+                    `<span>${c.name}<small>${c.line}</small></span></button>`
+                );
+            }).join("");
 
-// Each purr twitch in order: [loudness, seconds to the next one]. Endless.
-function* twitches(c) {
-  for (;;) for (const [secs, rate, loud] of [c.inhale, c.exhale]) {
-    for (let t = 0; t < secs;) {
-      const wait = 1 / rate * (1 + c.jitter * (2 * Math.random() - 1));
-      yield [loud * envelope(c, t / secs), wait];
-      t += wait;
-    }
-    yield [0, c.gap];
-  }
-}
+            // --- sound (and buzz, on phones that can) ---
+            let ctx, master, noise, timer, gen, next;
+            const voice = () => CATS[current];
 
-// --- menu ---
-const $ = (id) => document.getElementById(id);
-let current = 0;
-$("cats").innerHTML = CATS.map((c, i) => {
-  let d = "";
-  for (let x = .5; x < 34; x += 1.5) { const h = Math.max(.5, level(c, x / 34 * 6) * 8); d += `M${x} ${8 - h}V${8 + h}`; }
-  return `<button class="row" role="menuitemradio" aria-checked="${i === current}" data-i="${i}"><span class="check">✓</span>` +
-    `<svg viewBox="0 0 34 16" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1"/></svg>` +
-    `<span>${c.name}<small>${c.line}</small></span></button>`;
-}).join("");
+            function twitch(at, loud) {
+                const c = voice(),
+                    len = c.burst / 1000,
+                    sum = c.tones.reduce((a, t) => a + t[2], 0);
+                const g = ctx.createGain();
+                g.gain.setValueAtTime(0.0001, at);
+                g.gain.exponentialRampToValueAtTime(
+                    Math.max(0.0002, loud),
+                    at + 0.004,
+                );
+                g.gain.exponentialRampToValueAtTime(0.0001, at + len * 1.6);
+                g.connect(master);
+                for (const [type, hz, amt] of c.tones) {
+                    const o = ctx.createOscillator(),
+                        og = ctx.createGain();
+                    o.type = type;
+                    o.frequency.value = hz;
+                    og.gain.value = (amt / sum) * 0.6;
+                    o.connect(og).connect(g);
+                    o.start(at);
+                    o.stop(at + len * 1.7);
+                }
+                // Small speakers can't play 60 Hz, so a puff of low, breathy noise carries the purr.
+                const n = ctx.createBufferSource(),
+                    f = ctx.createBiquadFilter(),
+                    ng = ctx.createGain();
+                n.buffer = noise;
+                f.type = "lowpass";
+                f.frequency.value = 250 + c.tones[0][1] * 4;
+                ng.gain.value = 0.5 + c.thump;
+                n.connect(f).connect(ng).connect(g);
+                n.start(at, Math.random());
+                n.stop(at + len * 1.7);
+                if (navigator.vibrate)
+                    setTimeout(
+                        () => navigator.vibrate(Math.round(c.burst * loud)),
+                        (at - ctx.currentTime) * 1000,
+                    );
+            }
 
-// --- sound (and buzz, on phones that can) ---
-let ctx, master, noise, timer, gen, next;
-const voice = () => CATS[current];
+            function schedule() {
+                while (next < ctx.currentTime + 0.25) {
+                    const [loud, wait] = gen.next().value;
+                    if (loud > 0) twitch(next, loud);
+                    next += wait;
+                }
+            }
 
-function twitch(at, loud) {
-  const c = voice(), len = c.burst / 1000, sum = c.tones.reduce((a, t) => a + t[2], 0);
-  const g = ctx.createGain();
-  g.gain.setValueAtTime(0.0001, at);
-  g.gain.exponentialRampToValueAtTime(Math.max(.0002, loud), at + .004);
-  g.gain.exponentialRampToValueAtTime(.0001, at + len * 1.6);
-  g.connect(master);
-  for (const [type, hz, amt] of c.tones) {
-    const o = ctx.createOscillator(), og = ctx.createGain();
-    o.type = type; o.frequency.value = hz; og.gain.value = amt / sum * .6;
-    o.connect(og).connect(g); o.start(at); o.stop(at + len * 1.7);
-  }
-  // Small speakers can't play 60 Hz, so a puff of low, breathy noise carries the purr.
-  const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), ng = ctx.createGain();
-  n.buffer = noise; f.type = "lowpass"; f.frequency.value = 250 + c.tones[0][1] * 4; ng.gain.value = .5 + c.thump;
-  n.connect(f).connect(ng).connect(g); n.start(at, Math.random()); n.stop(at + len * 1.7);
-  if (navigator.vibrate) setTimeout(() => navigator.vibrate(Math.round(c.burst * loud)), (at - ctx.currentTime) * 1000);
-}
+            function start() {
+                if (!ctx) {
+                    ctx = new AudioContext();
+                    master = ctx.createGain();
+                    master.connect(ctx.destination);
+                    noise = ctx.createBuffer(
+                        1,
+                        ctx.sampleRate * 2,
+                        ctx.sampleRate,
+                    );
+                    noise
+                        .getChannelData(0)
+                        .forEach((_, i, a) => (a[i] = Math.random() * 2 - 1));
+                }
+                ctx.resume();
+                stop();
+                master.gain.value = +$("strength").value;
+                gen = twitches(voice());
+                next = ctx.currentTime + 0.05;
+                schedule();
+                timer = setInterval(schedule, 50);
+                $("screen").classList.add("purring");
+                $("pet").setAttribute(
+                    "aria-label",
+                    `${voice().name} is purring. Click to stop.`,
+                );
+            }
 
-function schedule() {
-  while (next < ctx.currentTime + .25) {
-    const [loud, wait] = gen.next().value;
-    if (loud > 0) twitch(next, loud);
-    next += wait;
-  }
-}
+            function stop() {
+                clearInterval(timer);
+                timer = null;
+                if (master) {
+                    master.disconnect();
+                    master = ctx.createGain();
+                    master.connect(ctx.destination);
+                }
+                $("screen").classList.remove("purring");
+                $("pet").setAttribute("aria-label", "Pet the cat");
+            }
 
-function start() {
-  if (!ctx) {
-    ctx = new AudioContext();
-    master = ctx.createGain(); master.connect(ctx.destination);
-    noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-    noise.getChannelData(0).forEach((_, i, a) => a[i] = Math.random() * 2 - 1);
-  }
-  ctx.resume();
-  stop();
-  master.gain.value = +$("strength").value;
-  gen = twitches(voice()); next = ctx.currentTime + .05;
-  schedule(); timer = setInterval(schedule, 50);
-  $("screen").classList.add("purring");
-  $("pet").setAttribute("aria-label", `${voice().name} is purring. Click to stop.`);
-}
+            $("pet").onclick = () => (timer ? stop() : start());
+            $("cats").onclick = (e) => {
+                const row = e.target.closest(".row");
+                if (!row) return;
+                current = +row.dataset.i;
+                for (const r of $("cats").children)
+                    r.setAttribute("aria-checked", r === row);
+                start();
+            };
+            $("strength").oninput = (e) => {
+                if (master) master.gain.value = +e.target.value;
+            };
+            $("quit").onclick = () => {
+                stop();
+                $("toast").textContent = "Nice try. The cat stays.";
+                $("toast").classList.add("show");
+                setTimeout(() => $("toast").classList.remove("show"), 2200);
+            };
 
-function stop() {
-  clearInterval(timer); timer = null;
-  if (master) { master.disconnect(); master = ctx.createGain(); master.connect(ctx.destination); }
-  $("screen").classList.remove("purring");
-  $("pet").setAttribute("aria-label", "Pet the cat");
-}
+            // --- download ---
+            // The link downloads the DMG and the page stays: show how to open it.
+            $("download").onclick = () => $("steps").showModal();
+            // Safari has no closedby yet: close on a press and release outside the dialog.
+            if (!("closedBy" in HTMLDialogElement.prototype)) {
+                const d = $("steps"),
+                    out = (e) => {
+                        const r = d.getBoundingClientRect();
+                        return (
+                            e.clientX < r.left ||
+                            e.clientX > r.right ||
+                            e.clientY < r.top ||
+                            e.clientY > r.bottom
+                        );
+                    };
+                let down = false;
+                d.addEventListener("pointerdown", (e) => (down = out(e)));
+                d.addEventListener("pointerup", (e) => {
+                    if (down && out(e)) d.close();
+                });
+            }
+            // On a phone: share the link (or copy it) to open on a Mac.
+            $("share").onclick = async () => {
+                const url = "https://purr.shenoi.dev";
+                if (navigator.share)
+                    return navigator
+                        .share({ title: "Purr: a cat in your lap", url })
+                        .catch(() => {});
+                await navigator.clipboard.writeText(url);
+                $("share").lastChild.textContent = " Link copied";
+            };
 
-$("pet").onclick = () => timer ? stop() : start();
-$("cats").onclick = (e) => {
-  const row = e.target.closest(".row"); if (!row) return;
-  current = +row.dataset.i;
-  for (const r of $("cats").children) r.setAttribute("aria-checked", r === row);
-  start();
-};
-$("strength").oninput = (e) => { if (master) master.gain.value = +e.target.value; };
-$("quit").onclick = () => {
-  stop();
-  $("toast").textContent = "Nice try. The cat stays.";
-  $("toast").classList.add("show");
-  setTimeout(() => $("toast").classList.remove("show"), 2200);
-};
-
-// --- download ---
-// The link downloads the DMG and the page stays: show how to open it.
-$("download").onclick = () => $("steps").showModal();
-// Safari has no closedby yet: close on a press and release outside the dialog.
-if (!("closedBy" in HTMLDialogElement.prototype)) {
-  const d = $("steps"), out = (e) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
-  let down = false;
-  d.addEventListener("pointerdown", (e) => down = out(e));
-  d.addEventListener("pointerup", (e) => { if (down && out(e)) d.close(); });
-}
-// On a phone: share the link (or copy it) to open on a Mac.
-$("share").onclick = async () => {
-  const url = "https://purr.shenoi.dev";
-  if (navigator.share) return navigator.share({ title: "Purr: a cat in your lap", url }).catch(() => {});
-  await navigator.clipboard.writeText(url);
-  $("share").lastChild.textContent = " Link copied";
-};
-
-// A live clock, like the real menu bar (a fixed one in the link preview).
-const mode = location.search.slice(1), og = mode === "og" || mode === "story";
-document.documentElement.classList.toggle("og", og);
-document.documentElement.classList.toggle("story", mode === "story");
-const tick = () => $("clock").textContent = og ? "Thu 9:41" : new Date().toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
-tick(); setInterval(tick, 15000);
-</script>
-</body>
+            // A live clock, like the real menu bar (a fixed one in the link preview).
+            const mode = location.search.slice(1),
+                og = mode === "og" || mode === "story";
+            document.documentElement.classList.toggle("og", og);
+            document.documentElement.classList.toggle(
+                "story",
+                mode === "story",
+            );
+            const tick = () =>
+                ($("clock").textContent = og
+                    ? "Thu 9:41"
+                    : new Date().toLocaleString(undefined, {
+                          weekday: "short",
+                          hour: "numeric",
+                          minute: "2-digit",
+                      }));
+            tick();
+            setInterval(tick, 15000);
+        </script>
+    </body>
 </html>
